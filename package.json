@@ -45,6 +45,6 @@
   "overrides": {
     "sharp": "^0.35.3",
     "postcss": "^8.5.18",
-    "brace-expansion@2": "2.1.2"
+    "brace-expansion@2": "^2.1.8"
   }
 }
