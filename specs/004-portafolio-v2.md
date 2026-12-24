@@ -67,8 +67,8 @@ Servidor MCP open-source (TypeScript + Zod) que lleva datos de fútbol en vivo (
 ---
 
 ## FASE 4 — Hygiene / seguridad (pendientes técnicos)
-- [ ] **`.env` está trackeado** pese a estar en `.gitignore` → `git rm --cached .env` (mantener `.env.example`). Nota: las claves son `VITE_*` (ya públicas en el bundle cliente), severidad baja, pero es hygiene correcta.
-- [ ] **EmailJS:** allowlist de dominios (restringir envíos a `portfolio-ro-bay.vercel.app`) en el panel de EmailJS — acción del usuario.
+- [x] **`.env` está trackeado** pese a estar en `.gitignore` → `git rm --cached .env` (mantener `.env.example`). Nota: las claves son `VITE_*` (ya públicas en el bundle cliente), severidad baja, pero es hygiene correcta. **Resuelto en `8a24fb9`** (sale del tracking; sigue en el historial de git, pero son claves públicas del bundle).
+- [ ] **EmailJS:** allowlist de dominios (restringir envíos a `portfolio-ro-bay.vercel.app`) en el panel de EmailJS — **sigue pendiente, tarea manual del dueño en el dashboard**. Desde la auditoría 2026-12 el formulario usa `blockHeadless` + `limitRate` (1 envío / 10 s) del SDK, pero eso es disuasión en cliente: el allowlist es el control real.
 - [ ] Confirmar pin `three` <0.185 (el PR de 0.184 rompe el build — ya fijado). Revisar alertas/deps de seguridad si aplica.
 
 ---

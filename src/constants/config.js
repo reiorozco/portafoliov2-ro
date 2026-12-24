@@ -77,6 +77,9 @@ export const FORM_CONFIG = {
   MAX_NAME_LENGTH: 100,
   MAX_EMAIL_LENGTH: 150,
   MAX_MESSAGE_LENGTH: 1000,
+  // EmailJS client-side throttle: one send per window per form id (stored in localStorage).
+  RATE_LIMIT_ID: "contact-form",
+  RATE_LIMIT_MS: 10000,
 };
 
 // ==========================================

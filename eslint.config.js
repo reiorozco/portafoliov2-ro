@@ -5,7 +5,8 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import eslintConfigPrettier from "eslint-config-prettier/flat";
 
 export default [
-  { ignores: ["dist"] },
+  // Vendored agent/tool assets (Cursor skills, Impeccable) are not app code.
+  { ignores: ["dist", ".cursor/**", ".impeccable/**", ".playwright-mcp/**"] },
   {
     files: ["**/*.{js,jsx}"],
     languageOptions: {
