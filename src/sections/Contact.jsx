@@ -31,7 +31,17 @@ const Contact = () => {
         import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
         formRef.current,
-        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY,
+        {
+          publicKey: import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY,
+          // Client-side abuse guards (https://www.emailjs.com/docs/sdk/options/).
+          // They only deter casual scripts; the real control is the domain
+          // allowlist in the EmailJS dashboard.
+          blockHeadless: true,
+          limitRate: {
+            id: FORM_CONFIG.RATE_LIMIT_ID,
+            throttle: FORM_CONFIG.RATE_LIMIT_MS,
+          },
+        },
       );
 
       setFormStatus({
@@ -40,6 +50,17 @@ const Contact = () => {
       });
       setForm({ name: "", email: "", message: "" });
     } catch (error) {
+      if (
+        error instanceof emailjs.EmailJSResponseStatus &&
+        error.status === 429
+      ) {
+        setFormStatus({
+          type: "error",
+          message:
+            "You just sent a message. Wait a few seconds before sending another, or email me directly:",
+        });
+        return;
+      }
       console.error("EmailJS Error:", error);
       setFormStatus({
         type: "error",
